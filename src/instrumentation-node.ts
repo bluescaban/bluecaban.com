@@ -8,6 +8,36 @@ export async function flushPosthogAiTelemetry(): Promise<void> {
   await posthogSpanProcessor?.forceFlush();
 }
 
+async function loadOtelImports() {
+  const [
+    sdkTrace,
+    contextAsyncHooks,
+    resources,
+    posthogOtel,
+    aiOtel,
+    aiSdk,
+    api,
+  ] = await Promise.all([
+    import("@opentelemetry/sdk-trace"),
+    import("@opentelemetry/context-async-hooks"),
+    import("@opentelemetry/resources"),
+    import("@posthog/ai/otel"),
+    import("@ai-sdk/otel"),
+    import("ai"),
+    import("@opentelemetry/api"),
+  ]);
+  return {
+    TracerProvider: sdkTrace.TracerProvider,
+    AsyncLocalStorageContextManager:
+      contextAsyncHooks.AsyncLocalStorageContextManager,
+    resourceFromAttributes: resources.resourceFromAttributes,
+    PostHogSpanProcessor: posthogOtel.PostHogSpanProcessor,
+    otelModule: aiOtel,
+    aiModule: aiSdk,
+    api,
+  };
+}
+
 export async function registerNodeInstrumentation() {
   if (started) return;
   started = true;
@@ -25,23 +55,27 @@ export async function registerNodeInstrumentation() {
     return;
   }
 
-  const [
-    { TracerProvider },
-    { AsyncLocalStorageContextManager },
-    { resourceFromAttributes },
-    { PostHogSpanProcessor },
+  let imports: Awaited<ReturnType<typeof loadOtelImports>>;
+  try {
+    imports = await loadOtelImports();
+  } catch (error) {
+    // Telemetry must never take the server down: if an otel package is
+    // missing from the traced server bundle, log and continue uninstrumented.
+    console.warn(
+      "[instrumentation] PostHog AI telemetry unavailable:",
+      error instanceof Error ? error.message : error
+    );
+    return;
+  }
+  const {
+    TracerProvider,
+    AsyncLocalStorageContextManager,
+    resourceFromAttributes,
+    PostHogSpanProcessor,
     otelModule,
     aiModule,
     api,
-  ] = await Promise.all([
-    import("@opentelemetry/sdk-trace"),
-    import("@opentelemetry/context-async-hooks"),
-    import("@opentelemetry/resources"),
-    import("@posthog/ai/otel"),
-    import("@ai-sdk/otel"),
-    import("ai"),
-    import("@opentelemetry/api"),
-  ]);
+  } = imports;
 
   posthogSpanProcessor = new PostHogSpanProcessor({
     projectToken: token,
