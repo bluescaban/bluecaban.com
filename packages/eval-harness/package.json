@@ -1,0 +1,10 @@
+{
+  "name": "@blue/eval-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "40-prompt groundedness eval suite for the bluecaban.com portfolio assistant (Build Plan §14.1).",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  }
+}

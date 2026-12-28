@@ -14,4 +14,5 @@ export const ANALYTICS_EVENTS = {
   caseStudyView: "case_study_view",
   artPieceView: "art_piece_view",
   botSeen: "bot_seen",
+  assistantOpened: "assistant_opened",
 } as const;

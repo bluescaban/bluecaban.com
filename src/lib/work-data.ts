@@ -328,9 +328,10 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
 ];
 
 // Not built yet: listed as "In the works" and kept out of routes, llms.txt and the resume.
-const PLANNED_SLUGS = ["portfolio-ai-evals", "signal-ui", "kotoflow"];
+const PLANNED_SLUGS = ["signal-ui", "kotoflow"];
 const ORDER = [
   "trellis-partner-hub",
+  "portfolio-ai-evals",
   "tarot",
   "zettle",
   "guided-tours",

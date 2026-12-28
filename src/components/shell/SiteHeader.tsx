@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { CommandMenu } from "./CommandMenu";
+import { AssistantDrawer } from "@/components/ai/AssistantDrawer";
 
 const PAGES = [
   { href: "/about", label: "About" },
@@ -74,6 +75,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <CommandMenu />
+          <AssistantDrawer />
         </nav>
       </div>
     </header>
