@@ -31,7 +31,7 @@ function reportBotSeen(
       body: JSON.stringify({
         api_key: key,
         event: ANALYTICS_EVENTS.botSeen,
-        distinct_id: "bot-classifier",
+        distinct_id: `bot-${category}-${crypto.randomUUID()}`,
         properties: {
           bot_category: category,
           path: request.nextUrl.pathname,
