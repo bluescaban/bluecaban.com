@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ANALYTICS_EVENTS } from "@/lib/analytics-shared";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/work-data";
 
@@ -180,6 +181,8 @@ export default async function CaseStudyPage({
         </p>
         <Link
           href={`/work/${nextStudy.slug}`}
+          data-track-event={ANALYTICS_EVENTS.caseStudyClick}
+          data-track-props={JSON.stringify({ slug: nextStudy.slug, source: "next_case_study" })}
           className="font-display mt-1 inline-block text-2xl hover:underline"
           style={{ color: "var(--ink)" }}
         >
