@@ -1,0 +1,79 @@
+/* src/styles/tokens.css — Editorial Work mode (default) + Gallery Art mode */
+:root,
+[data-world="work"] {
+  --bg: #f6f5f0; /* Warm off-white editorial paper */
+  --surface: #ffffff; /* Clean card/sheet surface */
+  --surface-subtle: #eceae2; /* Hairline inset panels & code chips */
+  --ink: #141916; /* Deep charcoal-green primary ink (contrast > 14:1) */
+  --muted: #525b55; /* Secondary copy (contrast > 6.3:1, WCAG AA+) */
+  --accent: #1e4d3b; /* Editorial forest green primary accent */
+  --accent-soft: #4d8b6f; /* Sage hover/highlight accent */
+  --border: rgba(20, 25, 22, 0.12);
+}
+
+[data-world="art"],
+:root:has([data-page-world="art"]) {
+  --bg: #111312; /* Darkroom charcoal */
+  --surface: #181b19;
+  --surface-subtle: #202421;
+  --ink: #f4f3ee;
+  --muted: #a6aca8;
+  --accent: #6bb38e;
+  --accent-soft: #4d8b6f;
+  --border: rgba(244, 243, 238, 0.12);
+}
+
+[data-world="art"][data-gallery-tone="wall"] {
+  --bg: #faf9f6; /* Matte off-white gallery wall for gouache & oil */
+  --surface: #ffffff;
+  --surface-subtle: #f0eee8;
+  --ink: #161817;
+  --muted: #555a57;
+  --accent: #1e4d3b;
+  --accent-soft: #4d8b6f;
+  --border: rgba(22, 24, 23, 0.12);
+}
+
+[data-contrast="high"] {
+  --border: currentColor;
+}
+
+/* Typography scale */
+:root {
+  --font-display: var(--font-antonio), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --text-hero: clamp(2.75rem, 6vw, 5.25rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --text-body: 1rem; /* 16px, line-height 1.65 */
+  --text-meta: 0.8125rem; /* 13px tabular-nums for metrics & dates */
+
+  /* Spacing (4px base rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 0px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Motion durations & easings */
+  --dur-fast: 150ms; /* hover, focus, press feedback */
+  --dur-base: 260ms; /* drawers, sheets, tabs, citations */
+  --dur-slow: 450ms; /* Work <-> Fine Art aperture iris */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

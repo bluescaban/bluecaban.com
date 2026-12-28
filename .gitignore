@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Env
+.env
+.env*.local
+
+# Debug & Testing
+npm-debug.log*
+/playwright-report/
+/test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local-only working folders (not committed)
+buildplan/
+/assets-inbox/*
+!/assets-inbox/.gitkeep
