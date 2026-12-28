@@ -5,6 +5,7 @@ import { ListenPlayer } from "@/components/media/ListenPlayer";
 import { VideoShowcase } from "@/components/media/VideoShowcase";
 import { SignalUiPlayground } from "@/components/signal-ui/SignalUiPlayground";
 import { TrellisDemo } from "@/components/trellis/TrellisDemo";
+import { KotoflowDemo } from "@/components/kotoflow/KotoflowDemo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/work-data";
@@ -162,6 +163,9 @@ export default async function CaseStudyPage({
 
       {/* Interactive Trellis clean-room demo */}
       {cs.slug === "trellis-partner-hub" ? <TrellisDemo /> : null}
+
+      {/* Interactive KotoFlow drill demo */}
+      {cs.slug === "kotoflow" ? <KotoflowDemo /> : null}
 
       {/* TL;DR Box */}
       <section
