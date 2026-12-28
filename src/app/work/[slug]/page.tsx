@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListenPlayer } from "@/components/media/ListenPlayer";
+import { VideoShowcase } from "@/components/media/VideoShowcase";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/work-data";
@@ -133,6 +135,25 @@ export default async function CaseStudyPage({
           </dd>
         </div>
       </dl>
+
+      {/* Listen (Static TTS Audio Summary) */}
+      <ListenPlayer
+        slug={cs.slug}
+        title={cs.title}
+        audioSrc={cs.audioSrc}
+        captionsSrc={cs.audioSrc ? cs.audioSrc.replace(/\.mp3$/, ".vtt") : undefined}
+        transcript={`${cs.title}. ${cs.summary} ${cs.tldr.join(" ")}`}
+      />
+
+      {/* Optional Hero / Demo Video */}
+      {cs.heroVideoSrc && (
+        <VideoShowcase
+          slug={cs.slug}
+          title={cs.title}
+          src={cs.heroVideoSrc}
+          mode="narrated"
+        />
+      )}
 
       {/* TL;DR Box */}
       <section

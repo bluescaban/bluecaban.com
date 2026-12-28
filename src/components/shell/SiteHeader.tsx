@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
+import { CommandMenu } from "./CommandMenu";
 
 const PAGES = [
   { href: "/about", label: "About" },
@@ -66,12 +67,13 @@ export function SiteHeader() {
             Fine Art
           </Link>
         </nav>
-        <nav aria-label="Pages" className="flex w-full justify-between gap-6 sm:w-auto">
+        <nav aria-label="Pages" className="flex w-full items-center justify-between gap-6 sm:w-auto">
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href} aria-current={pathname === p.href ? "page" : undefined} className={linkClass(pathname === p.href)}>
               {p.label}
             </Link>
           ))}
+          <CommandMenu />
         </nav>
       </div>
     </header>

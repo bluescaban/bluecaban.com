@@ -3,7 +3,7 @@ export const SITE = {
   title: "AI Native Product Designer",
   location: "Seattle, WA",
   url: "https://bluecaban.com",
-  email: "blue@bluecaban.com",
+  email: "bluecaban@gmail.com",
   sameAs: [
     "https://www.linkedin.com/in/blue-caban-353b0482",
     "https://github.com/bluescaban",
