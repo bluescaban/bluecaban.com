@@ -22,6 +22,11 @@ npm-debug.log*
 Thumbs.db
 
 # Local-only working folders (not committed)
+.vercel/
+*.tsbuildinfo
 buildplan/
 /assets-inbox/*
 !/assets-inbox/.gitkeep
+
+.vercel
+.env*
