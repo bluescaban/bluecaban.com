@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListenPlayer } from "@/components/media/ListenPlayer";
 import { VideoShowcase } from "@/components/media/VideoShowcase";
+import { SignalUiPlayground } from "@/components/signal-ui/SignalUiPlayground";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/work-data";
@@ -154,6 +155,9 @@ export default async function CaseStudyPage({
           mode="narrated"
         />
       )}
+
+      {/* Interactive Signal UI Playground */}
+      {cs.slug === "signal-ui" ? <SignalUiPlayground /> : null}
 
       {/* TL;DR Box */}
       <section
