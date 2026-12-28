@@ -95,7 +95,7 @@ describe.runIf(Boolean(process.env.ANTHROPIC_API_KEY))(
         "../../src/lib/assistant-corpus"
       );
 
-      const modelId = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-5";
+      const modelId = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-6";
       const system = buildAssistantSystemPrompt();
       const failures: string[] = [];
       let latencies: number[] = [];

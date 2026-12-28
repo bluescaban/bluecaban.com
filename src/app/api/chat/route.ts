@@ -84,7 +84,7 @@ export async function POST(request: Request) {
   const sessionId =
     request.headers.get("x-chat-session") ?? crypto.randomUUID();
 
-  const modelId = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-5";
+  const modelId = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-6";
 
   const result = streamText({
     model: anthropic(modelId),
