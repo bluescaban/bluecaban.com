@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ANALYTICS_EVENTS } from "@/lib/analytics-shared";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES } from "@/lib/work-data";
 
@@ -19,15 +20,34 @@ export default function ResumePage() {
           {SITE.title} · {SITE.location}
         </p>
         <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
-          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+          <a
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+            data-track-event={ANALYTICS_EVENTS.outboundLinkClick}
+            data-track-props={JSON.stringify({ destination: "linkedin", source: "resume" })}
+          >
             LinkedIn
           </a>{" "}
           ·{" "}
-          <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="underline">
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+            data-track-event={ANALYTICS_EVENTS.outboundLinkClick}
+            data-track-props={JSON.stringify({ destination: "github", source: "resume" })}
+          >
             GitHub
           </a>{" "}
           ·{" "}
-          <a href="/resume.json" className="underline">
+          <a
+            href="/resume.json"
+            className="underline"
+            data-track-event={ANALYTICS_EVENTS.resumeJsonClick}
+            data-track-props={JSON.stringify({ source: "resume" })}
+          >
             JSON Resume
           </a>
         </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ANALYTICS_EVENTS } from "@/lib/analytics-shared";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, PLANNED_PROJECTS } from "@/lib/work-data";
 
@@ -69,7 +70,12 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="kintaro">
-        <Link href="/work/kintaro-go" className="group block">
+        <Link
+          href="/work/kintaro-go"
+          className="group block"
+          data-track-event={ANALYTICS_EVENTS.caseStudyClick}
+          data-track-props={JSON.stringify({ slug: "kintaro-go", source: "home_featured" })}
+        >
           <div className="overflow-hidden bg-[#020617]">
             <Image
               src="/work/kintaro-go.png"
@@ -102,6 +108,8 @@ export default function HomePage() {
             <li key={cs.slug} className="border-t" style={{ borderColor: "var(--ink)" }}>
               <Link
                 href={`/work/${cs.slug}`}
+                data-track-event={ANALYTICS_EVENTS.caseStudyClick}
+                data-track-props={JSON.stringify({ slug: cs.slug, source: "home_list" })}
                 className="-mx-4 grid gap-2 px-4 py-6 transition-colors hover:bg-[#1e4d3b] hover:text-[#f6f5f0] sm:-mx-8 sm:px-8 md:grid-cols-[2fr_1fr] md:items-center md:gap-8"
               >
                 <h3 className="font-display text-[clamp(2.25rem,6.2vw,6rem)]">

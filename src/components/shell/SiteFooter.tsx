@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ANALYTICS_EVENTS } from "@/lib/analytics-shared";
 import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -75,7 +76,12 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/resume.json" className="hover:underline">
+              <a
+                href="/resume.json"
+                className="hover:underline"
+                data-track-event={ANALYTICS_EVENTS.resumeJsonClick}
+                data-track-props={JSON.stringify({ source: "footer" })}
+              >
                 /resume.json
               </a>
             </li>
@@ -94,6 +100,8 @@ export function SiteFooter() {
                 href={SITE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-event={ANALYTICS_EVENTS.outboundLinkClick}
+                data-track-props={JSON.stringify({ destination: "linkedin", source: "footer" })}
                 className="hover:underline"
               >
                 LinkedIn
@@ -102,6 +110,8 @@ export function SiteFooter() {
                 href={SITE.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-event={ANALYTICS_EVENTS.outboundLinkClick}
+                data-track-props={JSON.stringify({ destination: "github", source: "footer" })}
                 className="hover:underline"
               >
                 GitHub

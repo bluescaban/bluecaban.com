@@ -8,6 +8,7 @@ const cspHeader = [
   "font-src 'self' data:",
   "media-src 'self' https://stream.mux.com https://*.cloudflarestream.com",
   "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://vitals.vercel-insights.com",
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { ADMIN_COOKIE } from "@/lib/analytics-shared";
+import { flushPostHogLogs, postHogLog } from "@/lib/posthog-logs";
 
 export const metadata: Metadata = {
   title: "Admin Sign In",
@@ -23,9 +25,15 @@ async function login(formData: FormData) {
       path: "/",
       maxAge: 60 * 60 * 8, // 8 hours
     });
+    postHogLog("info", "Admin sign-in succeeded");
+    after(flushPostHogLogs);
     redirect("/admin/analytics");
   }
 
+  postHogLog("warn", "Admin sign-in failed", {
+    reason: secret ? "incorrect_secret" : "secret_not_configured",
+  });
+  after(flushPostHogLogs);
   redirect("/admin/login?error=1");
 }
 

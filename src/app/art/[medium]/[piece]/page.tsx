@@ -8,6 +8,7 @@ import {
   SAMPLE_ARTWORKS,
   type ArtMediumSlug,
 } from "@/lib/art-data";
+import { ANALYTICS_EVENTS } from "@/lib/analytics-shared";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -126,6 +127,8 @@ export default async function ArtPiecePage({
           {art.inquiryEnabled && (
             <Link
               href="/contact"
+              data-track-event={ANALYTICS_EVENTS.artInquiryClick}
+              data-track-props={JSON.stringify({ medium: art.medium, piece: art.slug })}
               className="mt-6 inline-block rounded-full border px-4 py-2 text-xs font-medium hover:underline"
               style={{ borderColor: "var(--accent)", color: "var(--ink)" }}
             >

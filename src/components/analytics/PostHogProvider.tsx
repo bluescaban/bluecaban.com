@@ -19,6 +19,11 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+    if (!key && process.env.NODE_ENV === "development") {
+      console.error(
+        "NEXT_PUBLIC_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_KEY is configured"
+      );
+    }
     if (!key || initialized.current) return;
     initialized.current = true;
 
@@ -27,6 +32,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       persistence: "memory",
       autocapture: false,
       capture_pageview: false,
+      capture_exceptions: true,
       enable_heatmaps: true,
       session_recording: {
         maskAllInputs: true,
