@@ -15,6 +15,14 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: [
+    "@posthog/ai",
+    "@opentelemetry/api",
+    "@opentelemetry/resources",
+    "@opentelemetry/sdk-trace",
+    "@opentelemetry/context-async-hooks",
+    "@opentelemetry/exporter-trace-otlp-http",
+  ],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
