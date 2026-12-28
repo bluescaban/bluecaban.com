@@ -2,12 +2,13 @@ import type { NextConfig } from "next";
 
 const cspHeader = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' https://*.posthog.com https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
+  "worker-src 'self' blob: data:",
   "img-src 'self' data: blob: https://imagedelivery.net https://res.cloudinary.com https://cdn.sanity.io",
   "font-src 'self' data:",
   "media-src 'self' https://stream.mux.com https://*.cloudflarestream.com",
-  "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://vitals.vercel-insights.com",
+  "connect-src 'self' https://*.posthog.com https://vitals.vercel-insights.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -16,6 +16,12 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/otel": "^1.0.212",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/context-async-hooks": "^3.2.0",
+    "@opentelemetry/resources": "^3.2.0",
+    "@opentelemetry/sdk-trace": "^3.2.0",
+    "@posthog/ai": "^8.26.0",
     "@radix-ui/react-dialog": "^1.1.6",
     "@radix-ui/react-popover": "^1.1.6",
     "@vercel/analytics": "^1.5.0",
