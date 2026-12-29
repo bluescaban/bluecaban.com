@@ -51,6 +51,15 @@ export function AssistantDrawer() {
   const sessionIdRef = useRef<string>("");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // ⌘K command menu dispatches this event to open the assistant.
+  useEffect(() => {
+    function onOpenAssistant() {
+      setOpen(true);
+    }
+    window.addEventListener("bc:open-assistant", onOpenAssistant);
+    return () => window.removeEventListener("bc:open-assistant", onOpenAssistant);
+  }, []);
+
   // Buffered aria-live announcements: stream chunks update `announced`
   // on a slow timer instead of every token (noisy for screen readers).
   useEffect(() => {

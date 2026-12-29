@@ -28,6 +28,14 @@ export function CommandMenu() {
     router.push(href);
   }
 
+  function openAssistant() {
+    setOpen(false);
+    // Defer until the command dialog has closed/focus returned.
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("bc:open-assistant"));
+    }, 60);
+  }
+
   function toggleHighContrast() {
     const next = !highContrast;
     setHighContrast(next);
@@ -44,7 +52,7 @@ export function CommandMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open command menu (Command K)"
+        aria-label="⌘K — Open command menu (Command K)"
         className="font-mono-tabular inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs transition-colors hover:bg-[var(--surface-subtle)]"
         style={{ borderColor: "var(--border)", color: "var(--ink)" }}
       >
@@ -142,6 +150,16 @@ export function CommandMenu() {
                   heading="Pages & Accessibility"
                   className="mt-2 px-2 py-1 text-[11px] font-mono-tabular uppercase tracking-wider text-[var(--muted)]"
                 >
+                  <Command.Item
+                    value="Ask Portfolio AI Assistant Grounded Questions"
+                    onSelect={openAssistant}
+                    className="flex cursor-pointer items-center justify-between px-2 py-2 text-sm font-sans normal-case tracking-normal text-[var(--ink)] aria-selected:bg-[var(--accent)] aria-selected:text-white"
+                  >
+                    <span>Ask Portfolio AI</span>
+                    <span className="font-mono-tabular text-xs opacity-70">
+                      AI
+                    </span>
+                  </Command.Item>
                   <Command.Item
                     value="Resume ATS PDF"
                     onSelect={() => navigate("/resume")}

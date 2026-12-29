@@ -46,7 +46,7 @@ export function StickyAudioSummary({
           <button
             type="button"
             onClick={cycleRate}
-            aria-label={`Playback speed ${rate}x`}
+            aria-label={`${rate}× — Playback speed ${rate}x`}
             className="rounded-full border border-[var(--border)] px-2.5 py-1 font-mono text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none"
           >
             {rate}×

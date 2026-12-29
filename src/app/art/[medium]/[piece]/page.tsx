@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import Image from "next/image";
 import {
   getArtMediumMeta,
-  getArtworkBySlug,
-  SAMPLE_ARTWORKS,
   type ArtMediumSlug,
 } from "@/lib/art-data";
+import { getAllArtworks, getArtworkBySlug } from "@/lib/art-gallery";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
-  return SAMPLE_ARTWORKS.map((art) => ({
+  return getAllArtworks().map((art) => ({
     medium: art.medium,
     piece: art.slug,
   }));
@@ -73,15 +73,25 @@ export default async function ArtPiecePage({
       </Link>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-start">
-        <div
-          className="aspect-[4/5] w-full rounded-xl border"
-          style={{
-            backgroundColor: art.dominantColor,
-            borderColor: "var(--border)",
-          }}
-          role="img"
-          aria-label={art.alt}
-        />
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border">
+          {art.imageUrl ? (
+            <Image
+              src={art.imageUrl}
+              alt={art.alt}
+              fill
+              sizes="(min-width: 768px) 55vw, 100vw"
+              className="object-contain"
+              style={{ backgroundColor: art.dominantColor }}
+            />
+          ) : (
+            <div
+              className="absolute inset-0"
+              style={{ backgroundColor: art.dominantColor }}
+              role="img"
+              aria-label={art.alt}
+            />
+          )}
+        </div>
 
         <div>
           <p className="font-mono-tabular text-xs uppercase" style={{ color: "var(--accent)" }}>

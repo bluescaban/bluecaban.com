@@ -7,6 +7,7 @@ import { SignalUiPlayground } from "@/components/signal-ui/SignalUiPlayground";
 import { TrellisDemo } from "@/components/trellis/TrellisDemo";
 import { KotoflowDemo } from "@/components/kotoflow/KotoflowDemo";
 import { ZettleDemo } from "@/components/zettle/ZettleDemo";
+import { EvalScorecard } from "@/components/evals/EvalScorecard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/work-data";
@@ -170,6 +171,9 @@ export default async function CaseStudyPage({
 
       {/* Interactive Zettle synthetic RAG demo */}
       {cs.slug === "zettle" ? <ZettleDemo /> : null}
+
+      {/* Live eval scorecard */}
+      {cs.slug === "portfolio-ai-evals" ? <EvalScorecard /> : null}
 
       {/* TL;DR Box */}
       <section

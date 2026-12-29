@@ -78,17 +78,8 @@ export const ART_MEDIUMS: ArtMediumMeta[] = [
   },
 ];
 
-// Real works only. Populated from the artwork manifest once images are supplied.
-export const SAMPLE_ARTWORKS: Artwork[] = [];
-
+// Artworks are filesystem-manifested (see src/lib/art-gallery.ts — server-only).
+// Drop images into public/art/[medium]/ and they appear automatically.
 export function getArtMediumMeta(slug: string): ArtMediumMeta | undefined {
   return ART_MEDIUMS.find((m) => m.slug === slug);
-}
-
-export function getArtworksByMedium(medium: ArtMediumSlug): Artwork[] {
-  return SAMPLE_ARTWORKS.filter((a) => a.medium === medium);
-}
-
-export function getArtworkBySlug(medium: ArtMediumSlug, slug: string): Artwork | undefined {
-  return SAMPLE_ARTWORKS.find((a) => a.medium === medium && a.slug === slug);
 }

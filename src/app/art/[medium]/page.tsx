@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import Image from "next/image";
 import {
   ART_MEDIUMS,
   getArtMediumMeta,
-  getArtworksByMedium,
   type ArtMediumSlug,
 } from "@/lib/art-data";
+import { getArtworksByMedium } from "@/lib/art-gallery";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -108,17 +109,30 @@ export default async function ArtMediumPage({
             className="group overflow-hidden rounded-xl border"
             style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
           >
-            <div
-              className="aspect-[4/5] w-full"
-              style={{ backgroundColor: art.dominantColor }}
-              aria-label={art.alt}
-            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden">
+              {art.imageUrl ? (
+                <Image
+                  src={art.imageUrl}
+                  alt={art.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div
+                  className="absolute inset-0"
+                  style={{ backgroundColor: art.dominantColor }}
+                  aria-label={art.alt}
+                  role="img"
+                />
+              )}
+            </div>
             <div className="p-4">
               <p className="font-display text-lg group-hover:underline" style={{ color: "var(--ink)" }}>
                 {art.title}
               </p>
               <p className="font-mono-tabular mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                {art.materials} · {art.year}
+                {art.materials}
               </p>
             </div>
           </Link>
