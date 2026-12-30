@@ -60,12 +60,12 @@ export function SiteHeader() {
         <Link href="/" onClick={(e) => switchWorld(e, "/")} className="font-display text-2xl">
           Blue Caban
         </Link>
-        <nav aria-label="Work and fine art" className="flex gap-4 font-semibold sm:gap-6">
+        <nav aria-label="Work and art" className="flex gap-4 font-semibold sm:gap-6">
           <Link href="/" onClick={(e) => switchWorld(e, "/")} aria-current={pathname === "/" ? "page" : undefined} className={linkClass(isWork)}>
             Work
           </Link>
           <Link href="/art" onClick={(e) => switchWorld(e, "/art")} aria-current={pathname === "/art" ? "page" : undefined} className={linkClass(isArt)}>
-            Fine Art
+            Art
           </Link>
         </nav>
         <nav aria-label="Pages" className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm sm:w-auto sm:gap-6 sm:text-[0.9375rem]">

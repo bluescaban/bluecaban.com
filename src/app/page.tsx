@@ -97,7 +97,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 pt-16 sm:px-8 sm:pt-24" aria-labelledby="projects">
+      <section className="px-4 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-24" aria-labelledby="projects">
         <div className="mx-auto max-w-7xl">
           <h2 id="projects" className="text-lg font-medium">
             More projects
@@ -121,20 +121,6 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="mt-16 sm:mt-24" style={{ backgroundColor: "#111312", color: "#f4f3ee" }}>
-        <Link href="/art" className="group block px-4 py-12 sm:px-8 sm:py-16">
-          <div className="mx-auto max-w-7xl">
-            <h2 className="font-display flex items-baseline justify-between text-[clamp(3rem,8vw,6.5rem)]">
-              Fine Art
-              <span aria-hidden="true" className="text-[0.55em] transition-transform group-hover:translate-x-2">
-                →
-              </span>
-            </h2>
-            <p className="mt-4 text-base sm:text-lg">Photographs, gouache, oil, digital painting, collage and assemblage.</p>
-          </div>
-        </Link>
       </section>
     </>
   );
