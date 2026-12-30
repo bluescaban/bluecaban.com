@@ -42,8 +42,6 @@ export default async function ArtMediumPage({
   if (!meta) notFound();
 
   const artworks = getGalleryItems(meta.slug as ArtMediumSlug);
-  const idx = ART_MEDIUMS.findIndex((m) => m.slug === meta.slug);
-  const nextMedium = ART_MEDIUMS[(idx + 1) % ART_MEDIUMS.length];
 
   const galleryJsonLd = {
     "@context": "https://schema.org",
@@ -106,19 +104,6 @@ export default async function ArtMediumPage({
           <GalleryViewer items={artworks} label={meta.label} basePath={`/art/${meta.slug}`} />
         </div>
       )}
-
-      <nav className="mt-16 border-t pt-6" style={{ borderColor: "var(--border)" }}>
-        <p className="font-mono-tabular text-xs uppercase" style={{ color: "var(--muted)" }}>
-          Next Medium
-        </p>
-        <Link
-          href={`/art/${nextMedium.slug}`}
-          className="font-display mt-1 inline-block text-2xl hover:underline"
-          style={{ color: "var(--ink)" }}
-        >
-          {nextMedium.label} →
-        </Link>
-      </nav>
     </div>
   );
 }
