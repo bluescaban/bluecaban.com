@@ -27,9 +27,12 @@
   }
 
   /* Minimal monochrome scrollbars matching light (Work) and dark (Fine Art) themes */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+  /* Standard properties are a fallback only: setting them makes Chrome ignore the styles below. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+    }
   }
 
   *::-webkit-scrollbar {

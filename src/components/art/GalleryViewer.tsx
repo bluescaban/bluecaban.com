@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { GalleryItem } from "./CollectionSlideshow";
 
-/** Large image on the left, carousel beneath it, every thumbnail on the right. */
+/** Phones: large image with a carousel beneath. Larger screens: thumbnails on the right instead. */
 export function GalleryViewer({
   items,
   label,
@@ -94,7 +94,7 @@ export function GalleryViewer({
           </Link>
         </div>
 
-        <div className="mt-3 flex" role="group" aria-label={`${label} carousel`}>
+        <div className="mt-3 flex sm:hidden" role="group" aria-label={`${label} carousel`}>
           <button type="button" aria-label="Previous image" onClick={() => step(-1)} className={arrowClass}>
             ←
           </button>
@@ -125,13 +125,13 @@ export function GalleryViewer({
         </div>
       </div>
 
-      {/* From the sm breakpoint up, this column takes its height from the left one and scrolls. */}
-      <div className="relative min-w-0">
+      {/* This column takes its height from the left one and scrolls. */}
+      <div className="relative hidden min-w-0 sm:block">
         <ul
           ref={gridRef}
           data-testid="gallery-thumbnails"
           aria-label={`All ${label}`}
-          className="relative grid max-h-96 auto-rows-max grid-cols-4 gap-2 overflow-y-auto pr-2 sm:absolute sm:inset-0 sm:max-h-none sm:grid-cols-2 lg:grid-cols-4"
+          className="absolute inset-0 grid auto-rows-max grid-cols-2 gap-2 overflow-y-auto pr-2 lg:grid-cols-4"
         >
           {items.map((item, i) => (
             <li key={item.slug}>
