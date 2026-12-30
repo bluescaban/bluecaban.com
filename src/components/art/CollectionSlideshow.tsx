@@ -10,6 +10,11 @@ export interface GalleryItem {
   src: string;
 }
 
+export interface SlideshowItem extends GalleryItem {
+  mediumLabel: string;
+  href: string;
+}
+
 const INTERVAL_MS = 4500;
 
 /** Shuffles everything after the first item, which is already on screen. */
@@ -22,17 +27,11 @@ function shuffledOrder(length: number): number[] {
   return [0, ...rest];
 }
 
-/** Moves through a whole collection in random order, with no repeats until every piece has shown. */
+/** Moves through every piece in random order, with no repeats until all have shown. */
 export function CollectionSlideshow({
   items,
-  label,
-  href,
-  priority = false,
 }: {
-  items: GalleryItem[];
-  label: string;
-  href: string;
-  priority?: boolean;
+  items: SlideshowItem[];
 }) {
   const [order, setOrder] = useState<number[]>([0]);
   const [position, setPosition] = useState(0);
@@ -71,22 +70,22 @@ export function CollectionSlideshow({
   return (
     <div ref={rootRef}>
       <Link
-        href={href}
-        aria-label={`Open the ${label} gallery`}
+        href={current.href}
+        aria-label={`Open the ${current.mediumLabel} gallery`}
         className="relative block h-[60vh] min-h-72 overflow-hidden sm:h-[75vh]"
         style={{ backgroundColor: "var(--surface-subtle)" }}
       >
         {mounted.map((index) => {
           const item = items[index];
-          const active = item.slug === current.slug;
+          const active = item.src === current.src;
           return (
             <Image
-              key={item.slug}
+              key={item.src}
               src={item.src}
               alt=""
               fill
-              priority={priority && index === 0}
-              loading={priority && index === 0 ? undefined : inView ? "eager" : "lazy"}
+              priority={index === 0}
+              loading={index === 0 ? undefined : inView ? "eager" : "lazy"}
               sizes="100vw"
               data-active={active}
               className="object-contain p-3 transition-opacity duration-700 motion-reduce:transition-none sm:p-6"
@@ -96,7 +95,7 @@ export function CollectionSlideshow({
         })}
       </Link>
       <div className="mt-2 flex min-h-11 items-center justify-between gap-4 text-sm" style={{ color: "var(--muted)" }}>
-        <p className="min-w-0 truncate">{current.title}</p>
+        <p className="min-w-0 truncate">{current.title}, {current.mediumLabel}</p>
         {items.length > 1 && (
           <button
             type="button"
@@ -105,7 +104,7 @@ export function CollectionSlideshow({
             style={{ color: "var(--ink)" }}
           >
             {paused ? "Play" : "Pause"}
-            <span className="sr-only"> {label} slideshow</span>
+            <span className="sr-only"> fine art slideshow</span>
           </button>
         )}
       </div>

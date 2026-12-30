@@ -11,8 +11,9 @@ test("overview medium links open that medium's gallery", async ({ page }) => {
 
 test("overview slideshow advances and can be paused", async ({ page }) => {
   await page.goto("/art");
-  const section = page.locator("section#photographs");
+  const section = page.getByRole("region", { name: "Fine art slideshow" });
   await section.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: /slideshow/ })).toHaveCount(1);
   const active = section.locator('img[data-active="true"]');
   const first = await active.getAttribute("src");
   await expect(active).not.toHaveAttribute("src", first!, { timeout: 8000 });
@@ -27,7 +28,7 @@ test("slideshow starts paused with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/art");
   await expect(
-    page.locator("section#photographs").getByRole("button", { name: /Play/ })
+    page.getByRole("region", { name: "Fine art slideshow" }).getByRole("button", { name: /Play/ })
   ).toBeVisible();
 });
 
@@ -60,7 +61,7 @@ for (const width of [375, 731, 768, 1440]) {
     await page.waitForLoadState("networkidle");
     await page.screenshot({ path: `test-results/shots/gallery-${width}.png` });
     await page.goto("/art");
-    await page.locator("section#photographs").scrollIntoViewIfNeeded();
+    await page.getByRole("region", { name: "Fine art slideshow" }).scrollIntoViewIfNeeded();
     await page.waitForLoadState("networkidle");
     await page.screenshot({ path: `test-results/shots/overview-${width}.png`, fullPage: false });
   });

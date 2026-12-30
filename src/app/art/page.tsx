@@ -14,6 +14,14 @@ export const metadata: Metadata = {
 };
 
 export default function ArtOverviewPage() {
+  const slides = ART_MEDIUMS.flatMap((m) =>
+    getGalleryItems(m.slug).map((item) => ({
+      ...item,
+      mediumLabel: m.label,
+      href: `/art/${m.slug}`,
+    }))
+  );
+
   return (
     <>
       <JsonLd
@@ -41,30 +49,23 @@ export default function ArtOverviewPage() {
         </nav>
       </header>
 
-      {ART_MEDIUMS.map((m, i) => {
-        const items = getGalleryItems(m.slug);
-        return (
-          <section key={m.slug} id={m.slug} className="scroll-mt-16 px-4 pt-14 sm:px-8 sm:pt-24">
-            {items.length > 0 && (
-              <CollectionSlideshow
-                items={items}
-                label={m.label}
-                href={`/art/${m.slug}`}
-                priority={i === 0}
-              />
-            )}
-            <h2 className="mt-2">
-              <Link
-                href={`/art/${m.slug}`}
-                className="font-display flex items-baseline justify-between gap-4 text-[clamp(2.5rem,8vw,7.5rem)] hover:text-[var(--accent)]"
-              >
-                {m.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </h2>
-          </section>
-        );
-      })}
+      <section aria-label="Fine art slideshow" className="px-4 pt-6 sm:px-8 sm:pt-10">
+        <CollectionSlideshow items={slides} />
+      </section>
+
+      <section aria-label="Galleries" className="px-4 pt-14 sm:px-8 sm:pt-24">
+        {ART_MEDIUMS.map((m) => (
+          <h2 key={m.slug} className="border-t py-3" style={{ borderColor: "var(--border)" }}>
+            <Link
+              href={`/art/${m.slug}`}
+              className="font-display flex items-baseline justify-between gap-4 text-[clamp(2.5rem,8vw,7.5rem)] hover:text-[var(--accent)]"
+            >
+              {m.label}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </h2>
+        ))}
+      </section>
 
       <section className="px-4 pt-24 sm:px-8">
         <Link href="/contact" className="text-lg underline underline-offset-4">
