@@ -12,7 +12,7 @@ export const ASSISTANT_SOURCES: AssistantSource[] = [
   { id: 2, title: "Contact", url: "/contact" },
   { id: 3, title: "About Blue Caban", url: "/about" },
   { id: 4, title: "For AI & Recruiters", url: "/for-ai" },
-  { id: 5, title: "Fine Art", url: "/art" },
+  { id: 5, title: "Art", url: "/art" },
   ...CASE_STUDIES.map((cs, i) => ({
     id: 6 + i,
     title: cs.title,

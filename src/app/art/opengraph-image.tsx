@@ -17,7 +17,7 @@ export default async function Image() {
         .toBuffer()
     : undefined;
   return renderShareImage({
-    title: "Fine Art",
+    title: "Art",
     line: "Photographs, paintings, collage and assemblage",
     dark: true,
     imageDataUri: jpeg && `data:image/jpeg;base64,${jpeg.toString("base64")}`,

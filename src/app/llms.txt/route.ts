@@ -35,9 +35,9 @@ export function GET() {
       (cs) => `- [${cs.title}](${SITE.url}/work/${cs.slug}): ${cs.summary}`
     ),
     "",
-    `## Section 2: Fine Art Practice (${ART_MEDIUMS.length} Mediums)`,
+    `## Section 2: Art Practice (${ART_MEDIUMS.length} Mediums)`,
     "",
-    `- [Fine Art Overview](${SITE.url}/art): ${ART_MEDIUMS.length} bodies of work`,
+    `- [Art Overview](${SITE.url}/art): ${ART_MEDIUMS.length} bodies of work`,
     ...ART_MEDIUMS.map(
       (m) => `- [${m.label}](${SITE.url}/art/${m.slug}): ${m.description}`
     ),

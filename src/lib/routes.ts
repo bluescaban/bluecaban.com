@@ -55,7 +55,7 @@ export const STATIC_ROUTES: RouteEntry[] = [
   {
     path: "/art",
     section: "art",
-    title: "Fine Art — Blue Caban",
+    title: "Art — Blue Caban",
     description:
       "Six bodies of fine art work: photographs, gouache, digital paintings, digital collages, oil paintings, and abstract assemblage.",
     priority: 0.85,
@@ -90,7 +90,7 @@ export function getAllPublicRoutes(): RouteEntry[] {
   const artMediumRoutes: RouteEntry[] = ART_MEDIUMS.map((m) => ({
     path: `/art/${m.slug}`,
     section: "art",
-    title: `${m.label} — Fine Art — Blue Caban`,
+    title: `${m.label} — Art — Blue Caban`,
     description: m.description,
     priority: 0.75,
   }));

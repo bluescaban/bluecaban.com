@@ -29,7 +29,7 @@ export default function AboutPage() {
           works across photography, gouache, digital painting, digital collage, and oil painting.
           You can explore that studio side anytime via the{" "}
           <Link href="/art" className="underline" style={{ color: "var(--accent)" }}>
-            Fine Art
+            Art
           </Link>{" "}
           mode switch in the header.
         </p>

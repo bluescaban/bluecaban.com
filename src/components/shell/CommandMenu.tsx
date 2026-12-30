@@ -118,15 +118,15 @@ export function CommandMenu() {
                 </Command.Group>
 
                 <Command.Group
-                  heading={`Fine Art (${ART_MEDIUMS.length} Mediums)`}
+                  heading={`Art (${ART_MEDIUMS.length} Mediums)`}
                   className="mt-2 px-2 py-1 text-[11px] font-mono-tabular uppercase tracking-wider text-[var(--muted)]"
                 >
                   <Command.Item
-                    value="Fine Art Overview All Work"
+                    value="Art Overview All Work"
                     onSelect={() => navigate("/art")}
                     className="flex cursor-pointer items-center justify-between px-2 py-2 text-sm font-sans normal-case tracking-normal text-[var(--ink)] aria-selected:bg-[var(--accent)] aria-selected:text-white"
                   >
-                    <span>Fine Art Overview</span>
+                    <span>Art Overview</span>
                     <span className="font-mono-tabular text-xs opacity-70">
                       /art
                     </span>
@@ -134,7 +134,7 @@ export function CommandMenu() {
                   {ART_MEDIUMS.map((m) => (
                     <Command.Item
                       key={m.slug}
-                      value={`Fine Art ${m.label}`}
+                      value={`Art ${m.label}`}
                       onSelect={() => navigate(`/art/${m.slug}`)}
                       className="flex cursor-pointer items-center justify-between px-2 py-2 text-sm font-sans normal-case tracking-normal text-[var(--ink)] aria-selected:bg-[var(--accent)] aria-selected:text-white"
                     >

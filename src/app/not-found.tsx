@@ -17,7 +17,7 @@ export default function NotFound() {
           Product Design Home
         </Link>
         <Link href="/art" className="underline" style={{ color: "var(--accent)" }}>
-          Fine Art
+          Art
         </Link>
       </div>
     </div>

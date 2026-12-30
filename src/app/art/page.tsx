@@ -7,9 +7,9 @@ import { getGalleryItems } from "@/lib/art-gallery";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Fine Art",
+  title: "Art",
   description:
-    "Fine art by Blue Caban: photographs, gouache, digital paintings, digital collages, oil paintings, and abstract assemblage.",
+    "Art by Blue Caban: photographs, gouache, digital paintings, digital collages, oil paintings, and abstract assemblage.",
   alternates: { canonical: `${SITE.url}/art` },
 };
 
@@ -28,7 +28,7 @@ export default function ArtOverviewPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `Fine Art — ${SITE.name}`,
+          name: `Art — ${SITE.name}`,
           url: `${SITE.url}/art`,
           creator: { "@type": "Person", name: SITE.name, url: SITE.url },
         }}
@@ -36,7 +36,7 @@ export default function ArtOverviewPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <header className="pt-8 sm:pt-12">
-          <h1 className="font-display text-[clamp(3.25rem,9vw,7rem)] !leading-[0.95]">Fine Art</h1>
+          <h1 className="font-display text-[clamp(3.25rem,9vw,7rem)] !leading-[0.95]">Art</h1>
           <nav
             aria-label="Art mediums"
             className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t py-4"
@@ -50,7 +50,7 @@ export default function ArtOverviewPage() {
           </nav>
         </header>
 
-        <section aria-label="Fine art slideshow" className="pt-4 sm:pt-6">
+        <section aria-label="Art slideshow" className="pt-4 sm:pt-6">
           <CollectionSlideshow items={slides} />
         </section>
 

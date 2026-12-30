@@ -37,7 +37,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/art" className="hover:underline">
-                Fine Art ({ART_MEDIUMS.length} Mediums)
+                Art ({ART_MEDIUMS.length} Mediums)
               </Link>
             </li>
             <li>

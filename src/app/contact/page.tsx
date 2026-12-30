@@ -20,7 +20,7 @@ const INTENTS = [
     label: "Art / print inquiry",
     description:
       "Questions about archival prints, original gouache/oil works, or exhibition inquiries.",
-    subject: "Fine Art / Print Inquiry — bluecaban.com",
+    subject: "Art / Print Inquiry — bluecaban.com",
   },
   {
     id: "other",

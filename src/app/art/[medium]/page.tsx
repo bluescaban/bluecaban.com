@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   const url = `${SITE.url}/art/${meta.slug}`;
   return {
-    title: `${meta.label} — Fine Art`,
+    title: `${meta.label} — Art`,
     description: meta.description,
     alternates: { canonical: url },
   };
@@ -83,7 +83,7 @@ export default async function ArtMediumPage({
 
       <header className="mt-8 max-w-2xl">
         <p className="font-mono-tabular text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-          Fine Art
+          Art
         </p>
         <h1 className="font-display mt-2 text-4xl sm:text-5xl" style={{ color: "var(--ink)" }}>
           {meta.label}

@@ -28,7 +28,7 @@ export async function generateMetadata({
 
   const url = `${SITE.url}/art/${art.medium}/${art.slug}`;
   return {
-    title: `${art.title} — Fine Art`,
+    title: `${art.title} — Art`,
     description: art.alt,
     alternates: { canonical: url },
   };
