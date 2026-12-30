@@ -54,21 +54,7 @@ export default function ArtOverviewPage() {
           <CollectionSlideshow items={slides} />
         </section>
 
-        <section aria-label="Galleries" className="pt-12 sm:pt-16">
-          {ART_MEDIUMS.map((m) => (
-            <h2 key={m.slug} className="border-t py-3" style={{ borderColor: "var(--border)" }}>
-              <Link
-                href={`/art/${m.slug}`}
-                className="font-display flex items-baseline justify-between gap-4 text-[clamp(1.75rem,4vw,3.5rem)] hover:text-[var(--accent)]"
-              >
-                {m.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </h2>
-          ))}
-        </section>
-
-        <section className="pt-14 pb-8">
+        <section className="pt-10 pb-8">
           <Link href="/contact" className="text-lg underline underline-offset-4">
             Ask about prints and originals
           </Link>
