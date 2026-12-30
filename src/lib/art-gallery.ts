@@ -11,6 +11,7 @@ const MEDIUM_MATERIALS: Record<ArtMediumSlug, string> = {
   "digital-paintings": "Digital painting",
   "digital-collages": "Digital collage",
   "oil-paintings": "Oil on linen",
+  "abstract-assemblage": "Mixed-media assemblage",
 };
 
 /** "seattle-dusk_03.jpg" → { slug: "seattle-dusk-03", title: "Seattle Dusk 03" } */

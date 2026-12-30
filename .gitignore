@@ -25,6 +25,7 @@ Thumbs.db
 .vercel/
 *.tsbuildinfo
 buildplan/
+/art/
 /assets-inbox/*
 !/assets-inbox/.gitkeep
 

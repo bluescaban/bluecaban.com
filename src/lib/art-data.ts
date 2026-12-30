@@ -3,7 +3,8 @@ export type ArtMediumSlug =
   | "gouache"
   | "digital-paintings"
   | "digital-collages"
-  | "oil-paintings";
+  | "oil-paintings"
+  | "abstract-assemblage";
 
 export interface ArtMediumMeta {
   slug: ArtMediumSlug;
@@ -75,6 +76,14 @@ export const ART_MEDIUMS: ArtMediumMeta[] = [
     description:
       "Oil on linen and panel works captured with cross-polarized lighting to preserve impasto and surface texture.",
     presentationNote: "Matte gallery wall · Brushwork zoom & physical scale",
+  },
+  {
+    slug: "abstract-assemblage",
+    label: "Abstract Assemblage",
+    galleryTone: "wall",
+    description:
+      "Mixed-media abstract assemblages exploring form, surface tension, and found-material composition.",
+    presentationNote: "Matte gallery wall · Physical texture detail",
   },
 ];
 
