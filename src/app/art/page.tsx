@@ -70,7 +70,7 @@ export default function ArtOverviewPage() {
                       fill
                       priority={i === 0 && n === 0}
                       sizes={n === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
-                      className="object-cover"
+                      className="object-contain p-2"
                     />
                   ) : (
                     <span className="absolute bottom-3 left-3 text-xs" style={{ color: "var(--muted)" }}>

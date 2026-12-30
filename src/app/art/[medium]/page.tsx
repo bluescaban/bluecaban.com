@@ -109,14 +109,17 @@ export default async function ArtMediumPage({
             className="group overflow-hidden rounded-xl border"
             style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div
+              className="relative aspect-[4/5] w-full overflow-hidden"
+              style={{ backgroundColor: "var(--surface-subtle)" }}
+            >
               {art.imageUrl ? (
                 <Image
                   src={art.imageUrl}
                   alt={art.alt}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
               ) : (
                 <div
