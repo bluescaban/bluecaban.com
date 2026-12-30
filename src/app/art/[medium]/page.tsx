@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import Image from "next/image";
+import { GalleryViewer } from "@/components/art/GalleryViewer";
 import {
   ART_MEDIUMS,
   getArtMediumMeta,
   type ArtMediumSlug,
 } from "@/lib/art-data";
-import { getArtworksByMedium } from "@/lib/art-gallery";
+import { getGalleryItems } from "@/lib/art-gallery";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -41,7 +41,7 @@ export default async function ArtMediumPage({
   const meta = getArtMediumMeta(medium);
   if (!meta) notFound();
 
-  const artworks = getArtworksByMedium(meta.slug as ArtMediumSlug);
+  const artworks = getGalleryItems(meta.slug as ArtMediumSlug);
   const idx = ART_MEDIUMS.findIndex((m) => m.slug === meta.slug);
   const nextMedium = ART_MEDIUMS[(idx + 1) % ART_MEDIUMS.length];
 
@@ -54,7 +54,7 @@ export default async function ArtMediumPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-[100rem] px-4 py-8 sm:px-8 sm:py-12">
       <JsonLd data={galleryJsonLd} />
 
       {/* Persistent Medium Filter Nav */}
@@ -101,46 +101,11 @@ export default async function ArtMediumPage({
         </p>
       )}
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {artworks.map((art) => (
-          <Link
-            key={art.id}
-            href={`/art/${art.medium}/${art.slug}`}
-            className="group overflow-hidden rounded-xl border"
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
-          >
-            <div
-              className="relative aspect-[4/5] w-full overflow-hidden"
-              style={{ backgroundColor: "var(--surface-subtle)" }}
-            >
-              {art.imageUrl ? (
-                <Image
-                  src={art.imageUrl}
-                  alt={art.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-contain p-2"
-                />
-              ) : (
-                <div
-                  className="absolute inset-0"
-                  style={{ backgroundColor: art.dominantColor }}
-                  aria-label={art.alt}
-                  role="img"
-                />
-              )}
-            </div>
-            <div className="p-4">
-              <p className="font-display text-lg group-hover:underline" style={{ color: "var(--ink)" }}>
-                {art.title}
-              </p>
-              <p className="font-mono-tabular mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                {art.materials}
-              </p>
-            </div>
-          </Link>
-        ))}
-      </div>
+      {artworks.length > 0 && (
+        <div className="mt-8">
+          <GalleryViewer items={artworks} label={meta.label} basePath={`/art/${meta.slug}`} />
+        </div>
+      )}
 
       <nav className="mt-16 border-t pt-6" style={{ borderColor: "var(--border)" }}>
         <p className="font-mono-tabular text-xs uppercase" style={{ color: "var(--muted)" }}>

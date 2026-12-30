@@ -71,6 +71,15 @@ export function getArtworksByMedium(medium: ArtMediumSlug): Artwork[] {
   return artworks;
 }
 
+/** Only the fields the client galleries need, to keep page payloads small. */
+export function getGalleryItems(medium: ArtMediumSlug) {
+  return getArtworksByMedium(medium).map((art) => ({
+    slug: art.slug,
+    title: art.title,
+    src: art.imageUrl ?? "",
+  }));
+}
+
 export function getAllArtworks(): Artwork[] {
   return ART_MEDIUMS.flatMap((m) => getArtworksByMedium(m.slug));
 }
