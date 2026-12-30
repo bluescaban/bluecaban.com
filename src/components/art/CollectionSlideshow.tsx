@@ -72,7 +72,7 @@ export function CollectionSlideshow({
       <Link
         href={current.href}
         aria-label={`Open the ${current.mediumLabel} gallery`}
-        className="relative block h-[60vh] min-h-72 overflow-hidden sm:h-[75vh]"
+        className="relative block h-[52vh] min-h-72 max-h-[640px] overflow-hidden sm:h-[62vh]"
         style={{ backgroundColor: "var(--surface-subtle)" }}
       >
         {mounted.map((index) => {
