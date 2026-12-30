@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListenPlayer } from "@/components/media/ListenPlayer";
@@ -115,22 +116,26 @@ export default async function CaseStudyPage({
             {cs.role}
           </dd>
         </div>
-        <div>
-          <dt className="font-mono-tabular uppercase" style={{ color: "var(--muted)" }}>
-            Timeline
-          </dt>
-          <dd className="mt-1 font-medium" style={{ color: "var(--ink)" }}>
-            {cs.timeline}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-mono-tabular uppercase" style={{ color: "var(--muted)" }}>
-            Team
-          </dt>
-          <dd className="mt-1 font-medium" style={{ color: "var(--ink)" }}>
-            {cs.team}
-          </dd>
-        </div>
+        {cs.timeline && (
+          <div>
+            <dt className="font-mono-tabular uppercase" style={{ color: "var(--muted)" }}>
+              Timeline
+            </dt>
+            <dd className="mt-1 font-medium" style={{ color: "var(--ink)" }}>
+              {cs.timeline}
+            </dd>
+          </div>
+        )}
+        {cs.team && (
+          <div>
+            <dt className="font-mono-tabular uppercase" style={{ color: "var(--muted)" }}>
+              Team
+            </dt>
+            <dd className="mt-1 font-medium" style={{ color: "var(--ink)" }}>
+              {cs.team}
+            </dd>
+          </div>
+        )}
         <div>
           <dt className="font-mono-tabular uppercase" style={{ color: "var(--muted)" }}>
             Outcome
@@ -142,13 +147,15 @@ export default async function CaseStudyPage({
       </dl>
 
       {/* Listen (Static TTS Audio Summary) */}
-      <ListenPlayer
-        slug={cs.slug}
-        title={cs.title}
-        audioSrc={cs.audioSrc}
-        captionsSrc={cs.audioSrc ? cs.audioSrc.replace(/\.mp3$/, ".vtt") : undefined}
-        transcript={`${cs.title}. ${cs.summary} ${cs.tldr.join(" ")}`}
-      />
+      {cs.audioSrc && (
+        <ListenPlayer
+          slug={cs.slug}
+          title={cs.title}
+          audioSrc={cs.audioSrc}
+          captionsSrc={cs.audioSrc.replace(/\.mp3$/, ".vtt")}
+          transcript={`${cs.title}. ${cs.summary} ${cs.tldr.join(" ")}`}
+        />
+      )}
 
       {/* Optional Hero / Demo Video */}
       {cs.heroVideoSrc && (
@@ -159,6 +166,18 @@ export default async function CaseStudyPage({
           mode="narrated"
         />
       )}
+
+      {cs.slug === "kintaro-go" ? (
+        <Image
+          src="/work/kintaro-go-board.png"
+          alt="Kintaro Go: an orange 13 by 13 Go board on black, beside a coaching panel with a proverb from Kintaro"
+          width={1600}
+          height={930}
+          priority
+          sizes="(min-width: 768px) 720px, 100vw"
+          className="mt-8 h-auto w-full"
+        />
+      ) : null}
 
       {/* Interactive Signal UI Playground */}
       {cs.slug === "signal-ui" ? <SignalUiPlayground /> : null}

@@ -13,8 +13,8 @@ export interface CaseStudy {
   flagship: boolean;
   anonymized?: boolean;
   role: string;
-  timeline: string;
-  team: string;
+  timeline?: string;
+  team?: string;
   tools: string[];
   outcomeHighlight: string;
   tldr: string[];
@@ -35,7 +35,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "Clean-room white-label rebuild of an enterprise partner commerce workflow pairing AI deal recommendations with human-in-the-loop financial approval.",
     flagship: true,
     role: "Product Designer & Prototyper",
-    timeline: "[TODO: X weeks]",
     team: "Product Design, Engineering, Alliance Managers (5-partner research)",
     tools: ["Cursor", "Next.js", "TypeScript", "Signal UI", "Figma"],
     outcomeHighlight: "2025 Innovation Award · Validated with 5 alliance managers",
@@ -66,7 +65,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       {
         question: "What changed after testing?",
         answer:
-          "Partner trust increased when the interface exposed reasoning and required human sign-off on monetary changes; verified quantitative metrics are tracked as [TODO: X% faster quote prep].",
+          "Partner trust increased when the interface exposed reasoning and required human sign-off on monetary changes.",
         details: [
           "Recognized with a 2025 Innovation Award.",
           "Rebuilt as a clean-room public demo with 100% synthetic Trellis Cloud data to respect client NDAs.",
@@ -83,7 +82,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "A grounded AI assistant built into bluecaban.com with inline citations, refusal UX for out-of-scope questions, and an automated 40-prompt evaluation harness.",
     flagship: true,
     role: "AI Native Product Designer & Builder (Self-Initiated)",
-    timeline: "[TODO: X weeks]",
     team: "Solo build + 5-recruiter usability test",
     tools: ["Next.js", "Vercel AI SDK", "TypeScript", "Vitest", "PostHog"],
     outcomeHighlight: "40-prompt automated eval suite · Grounded citations & refusal UX",
@@ -122,7 +120,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "Ten accessible React/TypeScript primitives for streaming AI interfaces—solving screen-reader token spam, keyboard-accessible citations, and reduced-motion loading states.",
     flagship: true,
     role: "Design Systems Designer & Engineer (Self-Initiated)",
-    timeline: "[TODO: X weeks]",
     team: "Solo build + 5-user accessibility test",
     tools: ["React", "TypeScript", "Radix UI", "Tailwind CSS", "Playwright", "axe-core"],
     outcomeHighlight: "10 AI UI primitives · 0 critical/serious axe-core violations",
@@ -147,28 +144,26 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     slug: "kotoflow",
     number: "04",
     title: "KotoFlow",
-    subtitle: "Voice-First Adaptive Japanese Study Companion + A/B Experiment",
+    subtitle: "Voice-First Adaptive Japanese Study Companion",
     summary:
-      "A voice-first Japanese learning PWA pairing adaptive drill pacing with a PostHog A/B onboarding experiment across real learners.",
+      "A voice-first Japanese learning PWA with adaptive drill pacing, instrumented for an A/B test of its onboarding.",
     flagship: true,
     role: "Product Designer & Front-End Builder (Self-Initiated)",
-    timeline: "[TODO: X weeks]",
-    team: "Solo build + [TODO: 30–50 learner A/B test]",
+    team: "Solo build",
     tools: ["Next.js", "TypeScript", "Web Speech / Voice UX", "PostHog"],
-    outcomeHighlight: "Voice-first multimodal UX · PostHog A/B funnel experiment",
+    outcomeHighlight: "Voice-first multimodal UX",
     tldr: [
       "Designed a low-friction voice-first Japanese study companion focused on spoken recall rather than passive flashcards.",
-      "Instrumented a PostHog A/B test on onboarding personalization to measure activation and retention lift.",
-      "Combined quantitative funnel data with 5 think-aloud learner sessions.",
+      "Instrumented a PostHog A/B test of onboarding personalization, ready to run with learners.",
     ],
     qaSections: [
       {
-        question: "What hypothesis did the A/B experiment test?",
+        question: "What will the A/B test check?",
         answer:
-          "Testing whether a 2-step adaptive goal check-in before the first voice drill improves Day-1 completion compared to jumping straight into a generic deck.",
+          "Whether a 2-step adaptive goal check-in before the first voice drill improves Day-1 completion compared with jumping straight into a generic deck.",
         details: [
-          "Tracked activation, drill completion, and return rate in PostHog.",
-          "Verified lift numbers will be populated as [TODO: +X% activation] once the cohort wraps.",
+          "Onboarding completion, card reviews, and drill completion are captured as PostHog events.",
+          "The test has not run with learners yet, so there are no results to report.",
         ],
       },
     ],
@@ -182,7 +177,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "An internal RAG workspace turning scattered team updates into cited decision rollups with graceful LLM degradation—rebuilt with 100% synthetic Kestrel Labs fixtures.",
     flagship: true,
     role: "Product Designer & Prototyper",
-    timeline: "[TODO: X weeks]",
     team: "Product Design & Engineering",
     tools: ["Next.js", "Vercel", "TypeScript", "RAG"],
     outcomeHighlight: "0→1 RAG systems thinking · Citation trust & graceful degradation",
@@ -213,7 +207,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     flagship: false,
     anonymized: true,
     role: "Product Designer",
-    timeline: "[TODO: X months]",
     team: "PM, Engineering, Content Design",
     tools: ["Figma", "Design Systems", "Web Platform"],
     outcomeHighlight: "+67% engagement across 50+ products",
@@ -243,7 +236,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "A self-initiated React/Canvas AI Go coaching app with KataGo-aware move grading, adaptive hints, and 10 switchable board themes.",
     flagship: false,
     role: "Designer & Developer (Self-Initiated)",
-    timeline: "[TODO: X weeks]",
     team: "Solo build",
     tools: ["React", "TypeScript", "HTML5 Canvas", "KataGo"],
     outcomeHighlight: "10 switchable themes · Real-time Canvas board & AI grading",
@@ -274,7 +266,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     flagship: false,
     anonymized: true,
     role: "Product Designer",
-    timeline: "[TODO: X months]",
     team: "PM, Engineering, Domain Experts",
     tools: ["Figma", "Information Architecture", "Enterprise UX"],
     outcomeHighlight: "+30% survey completion",
@@ -302,7 +293,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     summary: "A self-initiated iOS tarot app with generative AI readings, designed and built in React Native.",
     flagship: true,
     role: "Designer & Developer (Self-Initiated)",
-    timeline: "[TODO: X weeks]",
     team: "Solo build",
     tools: ["Figma", "React Native", "TypeScript", "Prompt Engineering"],
     outcomeHighlight: "Self-initiated iOS app",
@@ -318,8 +308,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     flagship: false,
     anonymized: true,
     role: "UX Developer",
-    timeline: "[TODO: X months]",
-    team: "[TODO: team]",
     tools: ["Power Apps", "Power Automate"],
     outcomeHighlight: "500+ users worldwide",
     tldr: ["Anonymized enterprise case study.", "Used by 500+ people worldwide.", "Escalation is fully automated."],
@@ -327,8 +315,6 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-// Not built yet: listed as "In the works" and kept out of routes, llms.txt and the resume.
-const PLANNED_SLUGS: string[] = [];
 const ORDER = [
   "trellis-partner-hub",
   "portfolio-ai-evals",
@@ -346,8 +332,6 @@ export const CASE_STUDIES: CaseStudy[] = ORDER.flatMap((slug, i) => {
   const cs = ALL_CASE_STUDIES.find((c) => c.slug === slug);
   return cs ? [{ ...cs, number: String(i + 1).padStart(2, "0") }] : [];
 });
-
-export const PLANNED_PROJECTS = ALL_CASE_STUDIES.filter((c) => PLANNED_SLUGS.includes(c.slug));
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((cs) => cs.slug === slug);

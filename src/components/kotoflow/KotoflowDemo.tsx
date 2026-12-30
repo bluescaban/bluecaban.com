@@ -430,7 +430,7 @@ export function KotoflowDemo() {
       className="my-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
     >
       <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-        Live demo · PostHog A/B experiment
+        Live demo · PostHog A/B test instrumented
       </p>
       <h3 className="font-display mt-1 text-3xl uppercase">
         Voice-first Japanese, forgiving by design

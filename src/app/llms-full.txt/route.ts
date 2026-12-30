@@ -38,7 +38,7 @@ export function GET() {
     );
   }
 
-  sections.push("## Fine Art Practice (5 Mediums)");
+  sections.push(`## Fine Art Practice (${ART_MEDIUMS.length} Mediums)`);
   for (const m of ART_MEDIUMS) {
     sections.push(
       `- ${m.label} (${SITE.url}/art/${m.slug}): ${m.description}`

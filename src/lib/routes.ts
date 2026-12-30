@@ -57,7 +57,7 @@ export const STATIC_ROUTES: RouteEntry[] = [
     section: "art",
     title: "Fine Art — Blue Caban",
     description:
-      "Five bodies of fine art work: photographs, gouache, digital paintings, digital collages, and oil paintings.",
+      "Six bodies of fine art work: photographs, gouache, digital paintings, digital collages, oil paintings, and abstract assemblage.",
     priority: 0.85,
   },
   {

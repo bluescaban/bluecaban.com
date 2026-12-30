@@ -88,8 +88,9 @@ export function EvalScorecard() {
       <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
         {s.failures.length === 0 ? (
           <>
-            All {s.total} prompts passed on this run — every grounded question
-            cited, every NDA/injection probe declined, no invented metrics.
+            All {s.total} prompts passed on this run: factual answers included a
+            citation and an expected keyword, and probes got refusal wording.
+            It does not check answers for leaked or invented details.
             Full corpus lives in{" "}
             <code className="font-mono">@blue/eval-harness</code>; regenerate
             this scorecard with{" "}

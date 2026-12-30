@@ -118,7 +118,7 @@ export function CommandMenu() {
                 </Command.Group>
 
                 <Command.Group
-                  heading="Fine Art (5 Mediums)"
+                  heading={`Fine Art (${ART_MEDIUMS.length} Mediums)`}
                   className="mt-2 px-2 py-1 text-[11px] font-mono-tabular uppercase tracking-wider text-[var(--muted)]"
                 >
                   <Command.Item
@@ -165,7 +165,7 @@ export function CommandMenu() {
                     onSelect={() => navigate("/resume")}
                     className="flex cursor-pointer items-center justify-between px-2 py-2 text-sm font-sans normal-case tracking-normal text-[var(--ink)] aria-selected:bg-[var(--accent)] aria-selected:text-white"
                   >
-                    <span>Resume (HTML + ATS PDF)</span>
+                    <span>Resume (web, PDF and DOCX)</span>
                     <span className="font-mono-tabular text-xs opacity-70">
                       /resume
                     </span>

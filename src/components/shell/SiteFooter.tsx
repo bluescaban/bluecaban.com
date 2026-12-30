@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ART_MEDIUMS } from "@/lib/art-data";
+import { RESUME_FILES } from "@/lib/resume-data";
 import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -35,13 +37,18 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/art" className="hover:underline">
-                Fine Art (5 Mediums)
+                Fine Art ({ART_MEDIUMS.length} Mediums)
               </Link>
             </li>
             <li>
               <Link href="/resume" className="hover:underline">
-                Resume (HTML + ATS PDF)
+                Resume
               </Link>
+            </li>
+            <li>
+              <a href={RESUME_FILES.pdf} className="hover:underline">
+                Resume PDF
+              </a>
             </li>
             <li>
               <Link href="/notes" className="hover:underline">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { GalleryItem } from "./CollectionSlideshow";
+import { LazyThumb } from "./LazyThumb";
 
 /** Phones: large image with a carousel beneath. Larger screens: thumbnails on the right instead. */
 export function GalleryViewer({
@@ -100,6 +101,7 @@ export function GalleryViewer({
           </button>
           <div
             ref={stripRef}
+            data-thumb-panel
             data-testid="gallery-carousel"
             onKeyDown={onStripKeyDown}
             className="relative flex min-w-0 flex-1 gap-2 overflow-x-auto pb-2"
@@ -115,7 +117,7 @@ export function GalleryViewer({
                 className="relative h-20 w-20 shrink-0"
                 style={outline(i === selected)}
               >
-                <Image src={item.src} alt="" fill sizes="96px" className="object-contain p-1" />
+                <LazyThumb src={item.src} eager={i < 8} />
               </button>
             ))}
           </div>
@@ -129,6 +131,7 @@ export function GalleryViewer({
       <div className="relative hidden min-w-0 sm:block">
         <ul
           ref={gridRef}
+          data-thumb-panel
           data-testid="gallery-thumbnails"
           aria-label={`All ${label}`}
           className="absolute inset-0 grid auto-rows-max grid-cols-2 gap-2 overflow-y-auto pr-2 lg:grid-cols-4"
@@ -144,7 +147,7 @@ export function GalleryViewer({
                 className="relative block aspect-square"
                 style={outline(i === selected)}
               >
-                <Image src={item.src} alt="" fill sizes="96px" className="object-contain p-1" />
+                <LazyThumb src={item.src} eager={i < 8} />
               </Link>
             </li>
           ))}

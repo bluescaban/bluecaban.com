@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/site";
-import { CASE_STUDIES, PLANNED_PROJECTS } from "@/lib/work-data";
+import { CASE_STUDIES } from "@/lib/work-data";
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name} — ${SITE.title} (${SITE.location})` },
@@ -15,7 +15,7 @@ const PAPER = "#f6f5f0";
 const FOREST = "#1e4d3b";
 
 export default function HomePage() {
-  const projects = CASE_STUDIES.filter((cs) => cs.slug !== "kintaro-go");
+  const projects = CASE_STUDIES.filter((cs) => cs.slug !== "trellis-partner-hub");
 
   return (
     <>
@@ -70,13 +70,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="kintaro" className="px-4 pt-10 sm:px-8 sm:pt-14">
+      <section aria-labelledby="featured" className="px-4 pt-10 sm:px-8 sm:pt-14">
         <div className="mx-auto max-w-7xl">
-          <Link href="/work/kintaro-go" className="group block">
-            <div className="overflow-hidden bg-[#020617]">
+          <Link href="/work/trellis-partner-hub" className="group block">
+            <div className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               <Image
-                src="/work/kintaro-go.png"
-                alt="Kintaro Go: an orange 13 by 13 Go board on black, beside a coaching panel with a proverb from Kintaro"
+                src="/work/trellis-partner-hub.png"
+                alt="Trellis Partner Hub: AI-ranked sales opportunities as cards, each with a fit score and a recommended product"
                 width={1600}
                 height={1000}
                 priority
@@ -85,12 +85,12 @@ export default function HomePage() {
               />
             </div>
             <div className="grid gap-3 pt-5 md:grid-cols-[2fr_1fr] md:items-end">
-              <h2 id="kintaro" className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)]">
-                Kintaro Go
+              <h2 id="featured" className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)]">
+                Trellis Partner Hub
               </h2>
               <p className="max-w-md pb-2 text-base leading-snug sm:text-lg">
-                An AI opponent that teaches you Go as you play. Designed and built solo, with ten
-                board themes.
+                AI recommends the deal, a person approves the money. A working partner sales demo
+                built on synthetic data.
               </p>
             </div>
           </Link>
@@ -120,9 +120,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-2xl" style={{ color: "var(--muted)" }}>
-            In the works: {PLANNED_PROJECTS.map((p) => p.title).join(", ")}.
-          </p>
         </div>
       </section>
 
@@ -135,7 +132,7 @@ export default function HomePage() {
                 →
               </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg">Photographs, gouache, oil, digital painting and collage.</p>
+            <p className="mt-4 text-base sm:text-lg">Photographs, gouache, oil, digital painting, collage and assemblage.</p>
           </div>
         </Link>
       </section>

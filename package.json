@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:evals": "vitest run packages/eval-harness",
     "test:a11y": "playwright test tests/a11y",
+    "build:resume": "tsx scripts/build-resume.ts",
     "check:nojs": "tsx scripts/check-nojs-html.ts",
     "check:sync": "tsx scripts/check-route-sync.ts"
   },
@@ -48,6 +49,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "docx": "^9.22.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.2.0",
     "tailwindcss": "^4.0.0",

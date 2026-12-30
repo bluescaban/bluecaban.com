@@ -50,7 +50,7 @@ export function buildAssistantSystemPrompt(): string {
     `- Background: ${SITE.experienceSummary}`,
     `- Current role: UX Designer 3 at Valorem Reply (since January 2025); previously UX Developer at Spur Reply (2021–2024). 2025 Valorem Giant Tech Innovation Award.`,
     `- Built-with stack: ${SITE.builtWith.join(", ")}`,
-    `- Fine art practice: 5 mediums — photographs, gouache, digital paintings, digital collages, oil paintings (source [5]).`,
+    `- Fine art practice: 6 mediums — photographs, gouache, digital paintings, digital collages, oil paintings, abstract assemblage (source [5]).`,
     ``,
     `## Case studies (verified public summaries)`,
     caseStudyCorpus,

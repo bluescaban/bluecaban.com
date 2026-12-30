@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ART_MEDIUMS } from "@/lib/art-data";
+import { RESUME_FILES } from "@/lib/resume-data";
 import { SITE } from "@/lib/site";
 import { CASE_STUDIES } from "@/lib/work-data";
 
@@ -20,7 +21,8 @@ export function GET() {
     "## Section 1: Product Design & AI Engineering",
     "",
     `- [Home](${SITE.url}/): Product design portfolio and flagship case studies`,
-    `- [Resume](${SITE.url}/resume): Clean single-column ATS-safe HTML resume and PDF`,
+    `- [Resume](${SITE.url}/resume): Clean single-column ATS-safe HTML resume`,
+    `- [Resume PDF](${SITE.url}${RESUME_FILES.pdf}): US Letter, single column`,
     `- [JSON Resume](${SITE.url}/resume.json): Machine-readable JSON Resume`,
     `- [About](${SITE.url}/about): Background, experience, and product-company focus`,
     `- [Notes](${SITE.url}/notes): Essays on AI UX, evals, and accessible interfaces`,
@@ -33,9 +35,9 @@ export function GET() {
       (cs) => `- [${cs.title}](${SITE.url}/work/${cs.slug}): ${cs.summary}`
     ),
     "",
-    "## Section 2: Fine Art Practice (5 Mediums)",
+    `## Section 2: Fine Art Practice (${ART_MEDIUMS.length} Mediums)`,
     "",
-    `- [Fine Art Overview](${SITE.url}/art): Five bodies of work`,
+    `- [Fine Art Overview](${SITE.url}/art): ${ART_MEDIUMS.length} bodies of work`,
     ...ART_MEDIUMS.map(
       (m) => `- [${m.label}](${SITE.url}/art/${m.slug}): ${m.description}`
     ),

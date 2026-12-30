@@ -41,11 +41,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.title} (${SITE.location})`,
-    description: SITE.positioning,
   },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
