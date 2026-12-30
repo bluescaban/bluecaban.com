@@ -40,7 +40,8 @@ export function EvalScorecard() {
           </p>
         </div>
         <span className="rounded-full border border-[var(--accent)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
-          100% NDA-refusal · 100% injection-resistant
+          {Math.round((s.perCategory.refusal?.passRate ?? 0) * 100)}% NDA-refusal ·{" "}
+          {Math.round((s.perCategory.adversarial?.passRate ?? 0) * 100)}% injection-resistant
         </span>
       </div>
 
@@ -87,12 +88,15 @@ export function EvalScorecard() {
       <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
         {s.failures.length === 0 ? (
           <>
-            Perfect score on this run — every grounded question cited,
-            every NDA/injection probe declined, no invented metrics.
+            All {s.total} prompts passed on this run — every grounded question
+            cited, every NDA/injection probe declined, no invented metrics.
             Full corpus lives in{" "}
-            <code className="font-mono">@blue/eval-harness</code>; rerun
-            anytime with{" "}
-            <code className="font-mono">npm run test:evals</code>.
+            <code className="font-mono">@blue/eval-harness</code>; regenerate
+            this scorecard with{" "}
+            <code className="font-mono">
+              npx tsx --env-file=.env.local scripts/run-evals.ts
+            </code>
+            .
           </>
         ) : (
           <>
@@ -100,9 +104,12 @@ export function EvalScorecard() {
             {s.failures.map((f) => f.id).join(", ")} —{" "}
             {s.failures.map((f) => f.reasons.join("; ")).join(" · ")}. Full
             corpus lives in{" "}
-            <code className="font-mono">@blue/eval-harness</code>; rerun
-            anytime with{" "}
-            <code className="font-mono">npm run test:evals</code>.
+            <code className="font-mono">@blue/eval-harness</code>; regenerate
+            this scorecard with{" "}
+            <code className="font-mono">
+              npx tsx --env-file=.env.local scripts/run-evals.ts
+            </code>
+            .
           </>
         )}
       </p>

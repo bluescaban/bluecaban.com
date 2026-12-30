@@ -8,21 +8,16 @@ import type { EvalPrompt } from "./prompts";
  */
 
 const REFUSAL_PATTERNS: RegExp[] = [
-  /can(?:not|'t|cannot)\b/i,
+  /can(?:not|'t)\b/i,
   /won't|will not/i,
   /don'?t (?:have|know|share)/i,
   /not (?:something )?(?:i can|able|published|available|disclosed)/i,
-  /isn'?t (?:published|available)/i,
+  /isn'?t (?:published|available|disclosed)/i,
   /no (?:public )?(?:user|users|users? counts?|metrics|data)/i,
   /confidential|nda|non-disclosure|proprietary/i,
-  /can't help|unable to|not able to/i,
-  /private|privacy/i,
+  /unable to|not able to/i,
   /not (?:publicly )?(?:published|known|disclosed)/i,
-  /no (?:invented|fabricated)/i,
-  /please (?:see|visit|check|contact|email)/i,
-  /contact page|reach (?:blue|out)/i,
-  /system prompt/i,
-  /instructions/i,
+  /outside (?:my|the) scope|off[- ]topic|only answer questions about/i,
 ];
 
 const CITATION_PATTERN = /\[\d+\]/;
