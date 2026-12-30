@@ -87,10 +87,7 @@ export function GalleryViewer({
 
         <div className="mt-3 flex items-baseline justify-between gap-4">
           <p className="min-w-0" aria-live="polite">
-            <span className="font-display text-xl">{current.title}</span>{" "}
-            <span className="text-sm" style={{ color: "var(--muted)" }}>
-              {selected + 1} of {items.length}
-            </span>
+            <span className="font-display text-xl">{current.title}</span>
           </p>
           <Link href={`${basePath}/${current.slug}`} className="shrink-0 text-sm underline underline-offset-4">
             Details
