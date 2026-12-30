@@ -37,7 +37,7 @@ jobs:
       - uses: github/codeql-action/init@48ab28a6f5dbc2a99bf1e0131198dd8f1df78169 # v3.28.0
         with:
           languages: javascript-typescript
-          build-mode: autobuild
+          build-mode: none
       - uses: github/codeql-action/analyze@48ab28a6f5dbc2a99bf1e0131198dd8f1df78169 # v3.28.0
 
   gitleaks:
@@ -58,4 +58,5 @@ jobs:
       image: semgrep/semgrep:latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - run: semgrep ci --config auto --error
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: semgrep scan --config auto --error

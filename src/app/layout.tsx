@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Antonio, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PostHogProvider } from "@/components/analytics/PostHogProvider";
@@ -8,23 +8,24 @@ import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SITE } from "@/lib/site";
 import "@/styles/globals.css";
 
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+// Stored in the repo so builds never depend on reaching Google Fonts.
+const antonio = localFont({
+  src: "../assets/antonio-latin.woff2",
+  weight: "600 700",
   variable: "--font-antonio",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../assets/inter-latin.woff2",
+  weight: "400 600",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "../assets/jetbrains-mono-latin.woff2",
+  weight: "400 500",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });

@@ -113,8 +113,7 @@ async function main() {
       } catch (err) {
         failed += 1;
         console.warn(
-          `SKIP ${path.basename(job.src)}:`,
-          err instanceof Error ? err.message : err
+          `SKIP ${path.basename(job.src)}: ${err instanceof Error ? err.message : String(err)}`
         );
       }
     }
