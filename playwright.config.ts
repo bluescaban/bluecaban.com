@@ -4,7 +4,7 @@ const PORT = 3100;
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "a11y.spec.ts",
+  testMatch: "*.spec.ts",
   timeout: 120_000,
   use: {
     baseURL: `http://localhost:${PORT}`,

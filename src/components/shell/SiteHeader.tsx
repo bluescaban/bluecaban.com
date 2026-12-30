@@ -56,11 +56,11 @@ export function SiteHeader() {
       className="sticky top-0 z-40 border-b"
       style={{ borderColor: "var(--ink)", backgroundColor: "var(--bg)" }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-8 px-4 py-2 text-[0.9375rem] sm:px-8 sm:py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 text-[0.9375rem] sm:gap-x-8 sm:px-8 sm:py-3">
         <Link href="/" onClick={(e) => switchWorld(e, "/")} className="font-display text-2xl">
           Blue Caban
         </Link>
-        <nav aria-label="Work and fine art" className="flex gap-6 font-semibold">
+        <nav aria-label="Work and fine art" className="flex gap-4 font-semibold sm:gap-6">
           <Link href="/" onClick={(e) => switchWorld(e, "/")} aria-current={pathname === "/" ? "page" : undefined} className={linkClass(isWork)}>
             Work
           </Link>
@@ -68,7 +68,7 @@ export function SiteHeader() {
             Fine Art
           </Link>
         </nav>
-        <nav aria-label="Pages" className="flex w-full items-center justify-between gap-6 sm:w-auto">
+        <nav aria-label="Pages" className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm sm:w-auto sm:gap-6 sm:text-[0.9375rem]">
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href} aria-current={pathname === p.href ? "page" : undefined} className={linkClass(pathname === p.href)}>
               {p.label}

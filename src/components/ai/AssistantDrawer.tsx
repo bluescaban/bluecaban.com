@@ -171,7 +171,7 @@ export function AssistantDrawer() {
       <Drawer.Trigger asChild>
         <button
           type="button"
-          className="inline-flex h-11 items-center rounded-full border border-[var(--border)] bg-transparent px-4 font-display text-[13px] font-medium tracking-[0.14em] text-[var(--ink)] uppercase transition hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none"
+          className="inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-transparent px-3 font-display text-xs font-medium tracking-[0.12em] text-[var(--ink)] uppercase transition hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none sm:h-10 sm:px-4 sm:text-[13px] sm:tracking-[0.14em]"
           data-track-event={ANALYTICS_EVENTS.assistantOpened}
         >
           Ask AI
