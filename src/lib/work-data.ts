@@ -82,7 +82,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "A grounded AI assistant built into bluecaban.com with inline citations, refusal UX for out-of-scope questions, and an automated 40-prompt evaluation harness.",
     flagship: true,
     role: "AI Native Product Designer & Builder (Self-Initiated)",
-    team: "Solo build + 5-recruiter usability test",
+    team: "Solo build",
     tools: ["Next.js", "Vercel AI SDK", "TypeScript", "Vitest", "PostHog"],
     outcomeHighlight: "40-prompt automated eval suite · Grounded citations & refusal UX",
     tldr: [
@@ -120,7 +120,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       "Ten accessible React/TypeScript primitives for streaming AI interfaces—solving screen-reader token spam, keyboard-accessible citations, and reduced-motion loading states.",
     flagship: true,
     role: "Design Systems Designer & Engineer (Self-Initiated)",
-    team: "Solo build + 5-user accessibility test",
+    team: "Solo build",
     tools: ["React", "TypeScript", "Radix UI", "Tailwind CSS", "Playwright", "axe-core"],
     outcomeHighlight: "10 AI UI primitives · 0 critical/serious axe-core violations",
     tldr: [

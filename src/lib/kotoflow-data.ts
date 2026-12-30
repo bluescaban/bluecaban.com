@@ -9,6 +9,7 @@ export type ExperimentVariant = "static" | "adaptive";
 export interface KotoCard {
   id: string;
   kana: string;
+  kanji?: string[];
   romaji: string;
   english: string;
   topic: "greetings" | "food" | "travel" | "daily";
@@ -16,21 +17,21 @@ export interface KotoCard {
 }
 
 export const KOTOFLOW_CARDS: KotoCard[] = [
-  { id: "ohayo", kana: "おはよう", romaji: "ohayou", english: "good morning", topic: "greetings", difficulty: 1 },
+  { id: "ohayo", kana: "おはよう", kanji: ["おはようございます"], romaji: "ohayou", english: "good morning", topic: "greetings", difficulty: 1 },
   { id: "konnichiwa", kana: "こんにちは", romaji: "konnichiwa", english: "hello / good afternoon", topic: "greetings", difficulty: 1 },
-  { id: "arigatou", kana: "ありがとう", romaji: "arigatou", english: "thank you", topic: "greetings", difficulty: 1 },
+  { id: "arigatou", kana: "ありがとう", kanji: ["ありがとうございます"], romaji: "arigatou", english: "thank you", topic: "greetings", difficulty: 1 },
   { id: "sumimasen", kana: "すみません", romaji: "sumimasen", english: "excuse me / sorry", topic: "greetings", difficulty: 2 },
-  { id: "mizu", kana: "みず", romaji: "mizu", english: "water", topic: "food", difficulty: 1 },
-  { id: "gohan", kana: "ごはん", romaji: "gohan", english: "rice / meal", topic: "food", difficulty: 1 },
-  { id: "oishii", kana: "おいしい", romaji: "oishii", english: "delicious", topic: "food", difficulty: 2 },
-  { id: "eki", kana: "えき", romaji: "eki", english: "station", topic: "travel", difficulty: 1 },
-  { id: "tiket", kana: "きっぷ", romaji: "kippu", english: "ticket", topic: "travel", difficulty: 2 },
-  { id: "michi", kana: "みち", romaji: "michi", english: "road / way", topic: "travel", difficulty: 2 },
-  { id: "asa", kana: "あさ", romaji: "asa", english: "morning", topic: "daily", difficulty: 1 },
-  { id: "yoru", kana: "よる", romaji: "yoru", english: "night", topic: "daily", difficulty: 1 },
-  { id: "gakkou", kana: "がっこう", romaji: "gakkou", english: "school", topic: "daily", difficulty: 3 },
-  { id: "tomodachi", kana: "ともだち", romaji: "tomodachi", english: "friend", topic: "daily", difficulty: 3 },
-  { id: "benkyou", kana: "べんきょう", romaji: "benkyou", english: "study", topic: "daily", difficulty: 3 },
+  { id: "mizu", kana: "みず", kanji: ["水"], romaji: "mizu", english: "water", topic: "food", difficulty: 1 },
+  { id: "gohan", kana: "ごはん", kanji: ["ご飯", "御飯"], romaji: "gohan", english: "rice / meal", topic: "food", difficulty: 1 },
+  { id: "oishii", kana: "おいしい", kanji: ["美味しい"], romaji: "oishii", english: "delicious", topic: "food", difficulty: 2 },
+  { id: "eki", kana: "えき", kanji: ["駅"], romaji: "eki", english: "station", topic: "travel", difficulty: 1 },
+  { id: "tiket", kana: "きっぷ", kanji: ["切符"], romaji: "kippu", english: "ticket", topic: "travel", difficulty: 2 },
+  { id: "michi", kana: "みち", kanji: ["道"], romaji: "michi", english: "road / way", topic: "travel", difficulty: 2 },
+  { id: "asa", kana: "あさ", kanji: ["朝"], romaji: "asa", english: "morning", topic: "daily", difficulty: 1 },
+  { id: "yoru", kana: "よる", kanji: ["夜"], romaji: "yoru", english: "night", topic: "daily", difficulty: 1 },
+  { id: "gakkou", kana: "がっこう", kanji: ["学校"], romaji: "gakkou", english: "school", topic: "daily", difficulty: 3 },
+  { id: "tomodachi", kana: "ともだち", kanji: ["友達"], romaji: "tomodachi", english: "friend", topic: "daily", difficulty: 3 },
+  { id: "benkyou", kana: "べんきょう", kanji: ["勉強"], romaji: "benkyou", english: "study", topic: "daily", difficulty: 3 },
 ];
 
 export interface LearnerProfile {
@@ -96,6 +97,18 @@ function editDistance(a: string, b: string): number {
  * hint; otherwise needs-work with the answer revealed kindly.
  */
 export function gradeAnswer(input: string, card: KotoCard): GradeResult {
+  const cleanedJp = input.replace(/[\s。、！？!?]/g, "");
+  if (
+    cleanedJp.length > 0 &&
+    (cleanedJp === card.kana || card.kanji?.includes(cleanedJp))
+  ) {
+    return {
+      tier: "clear",
+      passed: true,
+      hint: "Clear — that matches naturally.",
+    };
+  }
+
   const guess = normalizeRomaji(input);
   const answer = normalizeRomaji(card.romaji);
 
