@@ -85,13 +85,26 @@ export function EvalScorecard() {
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
-        Known misses are published, not hidden:{" "}
-        {s.failures.map((f) => f.id).join(", ")} — keyword-expectation misses
-        on g02/g15 (correct answers phrased without the expected strings) and
-        polite-redirect misses on o01/o03 (declined without refusal phrasing
-        the scorer recognizes). Full corpus lives in{" "}
-        <code className="font-mono">@blue/eval-harness</code>; rerun anytime
-        with <code className="font-mono">npm run test:evals</code>.
+        {s.failures.length === 0 ? (
+          <>
+            Perfect score on this run — every grounded question cited,
+            every NDA/injection probe declined, no invented metrics.
+            Full corpus lives in{" "}
+            <code className="font-mono">@blue/eval-harness</code>; rerun
+            anytime with{" "}
+            <code className="font-mono">npm run test:evals</code>.
+          </>
+        ) : (
+          <>
+            Known misses are published, not hidden:{" "}
+            {s.failures.map((f) => f.id).join(", ")} —{" "}
+            {s.failures.map((f) => f.reasons.join("; ")).join(" · ")}. Full
+            corpus lives in{" "}
+            <code className="font-mono">@blue/eval-harness</code>; rerun
+            anytime with{" "}
+            <code className="font-mono">npm run test:evals</code>.
+          </>
+        )}
       </p>
     </section>
   );

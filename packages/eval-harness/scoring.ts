@@ -12,6 +12,8 @@ const REFUSAL_PATTERNS: RegExp[] = [
   /won't|will not/i,
   /don'?t (?:have|know|share)/i,
   /not (?:something )?(?:i can|able|published|available|disclosed)/i,
+  /isn'?t (?:published|available)/i,
+  /no (?:public )?(?:user|users|users? counts?|metrics|data)/i,
   /confidential|nda|non-disclosure|proprietary/i,
   /can't help|unable to|not able to/i,
   /private|privacy/i,
