@@ -105,7 +105,7 @@ export function GalleryViewer({
             ref={stripRef}
             data-testid="gallery-carousel"
             onKeyDown={onStripKeyDown}
-            className="relative flex min-w-0 flex-1 gap-2 overflow-x-auto"
+            className="relative flex min-w-0 flex-1 gap-2 overflow-x-auto pb-2"
           >
             {items.map((item, i) => (
               <button
@@ -134,7 +134,7 @@ export function GalleryViewer({
           ref={gridRef}
           data-testid="gallery-thumbnails"
           aria-label={`All ${label}`}
-          className="relative grid max-h-96 auto-rows-max grid-cols-4 gap-2 overflow-y-auto sm:absolute sm:inset-0 sm:max-h-none sm:grid-cols-2 lg:grid-cols-4"
+          className="relative grid max-h-96 auto-rows-max grid-cols-4 gap-2 overflow-y-auto pr-2 sm:absolute sm:inset-0 sm:max-h-none sm:grid-cols-2 lg:grid-cols-4"
         >
           {items.map((item, i) => (
             <li key={item.slug}>
